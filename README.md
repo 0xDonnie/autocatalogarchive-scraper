@@ -1,7 +1,7 @@
 <h1 align="center">Auto Catalog Archive — Bulk Brochure Downloader</h1>
 
 <p align="center">
-  <i>Scarica in massa le brochure PDF di <a href="https://autocatalogarchive.com">autocatalogarchive.com</a> per qualsiasi lista di modelli auto, in un click, dal tuo browser.</i>
+  <i>Bulk-download PDF brochures from <a href="https://autocatalogarchive.com">autocatalogarchive.com</a> for any list of car models, in one click, from your own browser.</i>
 </p>
 
 <p align="center">
@@ -10,112 +10,73 @@
   <img src="https://img.shields.io/badge/type-userscript-7c3aed" alt="Userscript">
   <a href="https://www.tampermonkey.net/"><img src="https://img.shields.io/badge/Tampermonkey-compatible-00485B?logo=tampermonkey&logoColor=white" alt="Tampermonkey"></a>
   <a href="https://violentmonkey.github.io/"><img src="https://img.shields.io/badge/Violentmonkey-compatible-663399" alt="Violentmonkey"></a>
-  <a href="#contributi-e-issue"><img src="https://img.shields.io/badge/PRs-only%20if%20they%20improve-orange" alt="PRs only if they improve"></a>
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/0xDonnie/autocatalogarchive-scraper/raw/main/autocatalogarchive-bulk-downloader.user.js">⬇️ Installa con un click (Tampermonkey)</a></b>
+  <b><a href="https://github.com/0xDonnie/autocatalogarchive-scraper/raw/main/autocatalogarchive-bulk-downloader.user.js">⬇️ Install with one click (Tampermonkey)</a></b>
   &nbsp;·&nbsp;
-  <a href="#installazione">Installazione manuale</a>
+  <a href="#installation">Manual install</a>
   &nbsp;·&nbsp;
-  <a href="#come-funziona-davvero">Come funziona</a>
+  <a href="#how-it-works">How it works</a>
   &nbsp;·&nbsp;
   <a href="#disclaimer">Disclaimer</a>
 </p>
 
----
-
-## Cos'è
-
-`autocatalogarchive.com` è un archivio enorme di brochure ufficiali (cataloghi PDF) di auto di tutte le marche e di tutti gli anni. È una miniera. Però:
-
-- non c'è un bottone "scarica tutto"
-- è dietro **Cloudflare managed challenge**, quindi qualsiasi scraper esterno (curl, wget, Python `requests`, Playwright headless, anche con stealth + TLS impersonation) viene bloccato
-- gli URL dei PDF sono prevedibili ma raccoglierli a mano è una rottura
-
-Questo progetto risolve il problema con **un singolo userscript** che gira nel tuo browser normale (dove sei già passato Cloudflare in modo legittimo) e che:
-
-1. aggiunge un pannello fluttuante a qualsiasi pagina di `autocatalogarchive.com`
-2. ti fa configurare una lista di "query" (brand + filtro regex sul nome del file)
-3. al click di **Scarica tutto** scansiona le pagine brand, segue la paginazione, raccoglie tutti i PDF e li scarica nel tuo Download in **cartelle separate per modello**
-
-Niente Node, niente Python, niente server, niente API. Solo un file `.user.js`.
+**English** · [Italiano](README.it.md)
 
 ---
 
-## Anteprima
+## What it is
 
-```
-┌────────────────────────────────────────────────────┐
-│ ● Auto Catalog Archive — Bulk Downloader   42 / 87 │
-├────────────────────────────────────────────────────┤
-│ Mercedes G-Class    │ mercedes  │ Mercedes-G(-|6│✕│
-│ Lotus (all)         │ lotus     │ ^Lotus-       │✕│
-│ Abarth 500          │ fiat      │ Abarth-500    │✕│
-│ Maybach S600        │ mercedes  │ Maybach       │✕│
-│ Mitsubishi Evo X    │ mitsubishi│ Lancer-Evolut │✕│
-│ Porsche 911 GT3 RS  │ porsche   │ 911-GT3       │✕│
-│ Porsche Cayenne     │ porsche   │ Cayenne       │✕│
-│   [+ aggiungi modello]   [reset default]           │
-│                                                    │
-│  delay (ms): [700]    cartella: [AutoCatalogArc..] │
-│                                                    │
-│        [forget] [clear log] [Stop] [Scarica tutto] │
-├────────────────────────────────────────────────────┤
-│ ▸ Mercedes G-Class — scansione /mercedes/          │
-│   trovati 312 PDF totali, 24 dopo filtro           │
-│   ok  Mercedes G-Class → Mercedes-G-2020-USA.pdf   │
-│   ok  Mercedes G-Class → Mercedes-G-63-AMG-2023…   │
-│   …                                                │
-└────────────────────────────────────────────────────┘
-```
+`autocatalogarchive.com` holds a huge archive of official car brochures (PDF catalogues) for almost every brand and year. There is no "download everything" button, and the site sits behind a **Cloudflare managed challenge**: external scrapers (curl, wget, Python `requests`, headless Playwright) get blocked.
+
+This project is a **single userscript** that runs in your normal browser, where you have already passed the Cloudflare check legitimately. It:
+
+1. adds a floating panel to any `autocatalogarchive.com` page;
+2. lets you configure a list of queries (brand + a regex on the file name);
+3. on **Download all**, scans the brand pages, follows pagination, collects every matching PDF and saves them into **one folder per model**.
+
+No Node, no Python, no server, no API. Just one `.user.js` file.
 
 ---
 
-## Installazione
+## Installation
 
-### 1. Installa un userscript manager
-Una di queste estensioni del browser:
-- [Tampermonkey](https://www.tampermonkey.net/) (Chrome / Firefox / Edge / Safari) — **consigliato**
+### 1. Install a userscript manager
+
+- [Tampermonkey](https://www.tampermonkey.net/) (Chrome / Firefox / Edge / Safari) — recommended
 - [Violentmonkey](https://violentmonkey.github.io/) (open source, Chrome / Firefox / Edge)
 - [Greasemonkey](https://www.greasespot.net/) (Firefox)
 
-### 2. Installa lo script
+### 2. Install the script
 
-**Modo veloce** (consigliato):
+**Quick way** (recommended): click the "Install with one click" link above. Tampermonkey detects the userscript and shows the install screen. Click **Install**.
 
-> 👉 **[Click qui per installare](https://github.com/0xDonnie/autocatalogarchive-scraper/raw/main/autocatalogarchive-bulk-downloader.user.js)** 👈
+**Manual way**: open Tampermonkey → "Create a new script", delete the template, paste the contents of [the userscript file](autocatalogarchive-bulk-downloader.user.js), and press `Ctrl+S`.
 
-Tampermonkey rileva automaticamente che il file è uno userscript e ti mostra la schermata di install. Clicca **Install** e fine.
+Updates: Tampermonkey checks the `@version` in the header and offers the update when a new version is pushed to `main`.
 
-**Modo manuale** (se il primo non funziona):
-1. Apri Tampermonkey → "Crea un nuovo script"
-2. Cancella tutto il contenuto del nuovo script
-3. Apri il [file userscript](autocatalogarchive-bulk-downloader.user.js), copia tutto, incolla nel Tampermonkey
-4. `Ctrl+S` per salvare
+### 3. Use it
 
-**Aggiornamenti futuri**: Tampermonkey controlla automaticamente la `@version` nello header e ti propone l'update quando una versione nuova è pushata su `main`.
+1. Go to https://autocatalogarchive.com (pass the Cloudflare check the first time).
+2. The **Auto Catalog Archive — Bulk Downloader** panel appears at the bottom right.
+3. Edit the list (or keep the 10 defaults) and click **Download all**.
 
-### 3. Usa
-1. Vai su https://autocatalogarchive.com (passa il check Cloudflare la prima volta)
-2. Vedrai apparire in basso a destra il pannello **Auto Catalog Archive — Bulk Downloader**
-3. Modifica la lista (o lascia i 7 default) e clicca **Scarica tutto**
+PDFs are saved in `~/Downloads/AutoCatalogArchive/<model label>/<file.pdf>`.
 
-I PDF finiscono in `~/Downloads/AutoCatalogArchive/<Etichetta modello>/<filename.pdf>`.
+> **Folder routing (optional):** in Tampermonkey go to **Settings → Mode → Advanced**, and under **Download BETA** choose `Browser API`. Without it, the script falls back to a blob download and the files go to the default Downloads folder with a prefixed name (for example `AutoCatalogArchive__Mercedes-G-Class__…pdf`), which still groups them alphabetically.
 
-> 💡 **Routing in sottocartelle** (opzionale, ma carino): in Tampermonkey vai su **Impostazioni → Modalità → Avanzata** e in **Download BETA** scegli `Browser API`. Così i PDF finiscono in `Downloads/AutoCatalogArchive/<Etichetta>/<file.pdf>`. Senza questa opzione lo script riconosce il fallimento di `GM_download`, passa automaticamente al fallback **fetch+blob+anchor** e i PDF finiscono nella cartella Downloads predefinita con il nome prefissato (es. `AutoCatalogArchive__Mercedes-G-Class__Mercedes-G-2020-USA.pdf`) per raggrupparli alfabeticamente.
+> **Multiple downloads permission:** Chrome shows a banner the first time ("Allow autocatalogarchive.com to download multiple files?"). Click **Allow**, or the browser silently blocks everything after the first file.
 
-> ⚠️ **Permesso "download multipli"**: Chrome al primo run mostra un banner in alto "Vuoi consentire a autocatalogarchive.com di scaricare più file?". Click **Consenti**. Senza questo permesso il browser blocca silenziosamente i download dopo il primo.
-
-> 🛑 **Se prendi una raffica di HTTP 403**: Cloudflare ti ha messo in time-out perché ha visto troppe richieste in poco tempo. Soluzione: **F5** sulla pagina (rinfreschi il cookie `cf_clearance`), poi rilancia **Scarica tutto** — il dedup salta tutto quello già fatto e riprende da dove eri. Da v1.3.0 lo script gestisce il backoff automatico: alla prima 403 aspetta 30 secondi, alla seconda 60, alla terza 90, e dopo 4 di fila si ferma con un messaggio chiaro chiedendoti di fare F5.
+> **If you get a burst of HTTP 403:** Cloudflare has rate-limited you. Press **F5** on the page to refresh the `cf_clearance` cookie, then click **Download all** again. Already-downloaded files are skipped. Since v1.3.0 the script backs off automatically (30 s, 60 s, 90 s) and stops after four 403s in a row with a clear message.
 
 ---
 
-## Default
+## Default models
 
-Lo script parte con questi 7 modelli pre-configurati (gli stessi della richiesta originale che ha fatto nascere il progetto):
+The script starts with these pre-configured queries:
 
-| Etichetta | Brand path | Regex sul filename |
+| Label | Brand path | File-name regex |
 |---|---|---|
 | Mercedes G-Class | `mercedes,mercedes-g-to-z` | `Mercedes-(Clase-)?G[-_0-9]` |
 | Lotus (all) | `lotus` | `^Lotus-` |
@@ -128,254 +89,93 @@ Lo script parte con questi 7 modelli pre-configurati (gli stessi della richiesta
 | Mercedes AMG (all) | `mercedes,mercedes-g-to-z` | `AMG` |
 | BMW M3 | `bmw` | `BMW-M3[-_]` |
 
-Puoi aggiungerne quanti vuoi, modificarli, eliminarli — la configurazione viene salvata localmente con `GM_setValue`.
+You can add, edit or delete queries. The configuration is saved locally with `GM_setValue`.
 
 ---
 
-## Aggiungere una nuova macchina
+## Adding a model
 
-Ogni voce nel pannello è una **query** composta da 3 campi:
+Each entry is a **query** made of three fields:
 
-| Campo | Cosa metterci | Esempio |
+| Field | What to put | Example |
 |---|---|---|
-| **etichetta** | nome libero, usato come sottocartella di download | `Ferrari F40` |
-| **brand path** | lo slug del brand sotto `autocatalogarchive.com/` (senza `/`). **Da v1.4.0** puoi mettere più slug separati da virgola se la marca è splittata su più pagine sul sito (es. `mercedes,mercedes-g-to-z`) | `ferrari` |
-| **regex** | espressione regolare (case-insensitive) applicata al **nome del file PDF** | `F40` |
+| **label** | free name, used as the download subfolder | `Ferrari F40` |
+| **brand path** | the brand slug after `autocatalogarchive.com/`, no slashes. Since v1.4.0 you can list several slugs separated by commas when a brand is split across pages | `ferrari` |
+| **regex** | case-insensitive regular expression applied to the **PDF file name** | `F40` |
 
-> 💡 **Brand splittati su più pagine**: alcune marche enormi (es. Mercedes) sul sito sono divise in due pagine separate (`Mercedes A-F` e `Mercedes G-Z`). In questi casi metti **entrambi gli slug** nel campo brand separati da virgola: `mercedes,mercedes-g-to-z`. Lo script li scansiona entrambi e deduplica automaticamente.
+### Step by step
 
-### Procedura passo-passo
+1. **Find the brand path.** Open the site, click the brand logo in the Brand Index, and read the URL after `autocatalogarchive.com/`.
+2. **Add the query** in the panel: click **+ add model**, fill in label, brand path and a first, rough regex.
+3. **Run it.** If the regex matches at least one file, the download starts. If it matches nothing, the log prints 10 example file names from that brand, so you can refine the regex.
+4. **Refine the regex** using those examples.
 
-**1) Trovare il brand path** — vai su https://autocatalogarchive.com, clicca sul logo della marca dal **Brand Index** in alto, e guarda l'URL. Quello che c'è dopo `autocatalogarchive.com/` (senza slash) è il brand path.
+### Regex cheat sheet
 
-| Marca | Brand path |
+| Pattern | What it does |
 |---|---|
-| Ferrari | `ferrari` |
-| Lamborghini | `lamborghini` |
-| BMW | `bmw` |
-| Audi | `audi` |
-| Mercedes (anche AMG e Maybach) | `mercedes` |
-| Fiat (anche Abarth) | `fiat` |
-| Mitsubishi | `mitsubishi` |
-| Porsche | `porsche` |
-| Lotus | `lotus` |
-| MG | `mg` |
-| GWM | `gwm` |
+| `Cayenne` | any file containing "Cayenne" |
+| `^Lotus-` | file names that start with "Lotus-" |
+| `911-GT3` | "911-GT3", and therefore also "911-GT3-RS" |
+| `F40\|F50` | F40 or F50 |
+| `F40(?!-LM)` | "F40" not followed by "-LM" |
+| `\b911\b` | "911" as a whole word only |
 
-> ⚠️ Alcune sub-brand stanno sotto la casa madre: **Abarth → `fiat`**, **Maybach e AMG → `mercedes`**, **Mini → `bmw`**, ecc.
+The regex runs only on the file name, not on the full URL, and with the case-insensitive flag on.
 
-**2) Inserire la query nel pannello con regex temporanea** — apri il pannello, click **+ aggiungi modello**, riempi:
-   - etichetta: `Ferrari F40`
-   - brand path: `ferrari`
-   - regex: `F40` (anche solo questa per iniziare, raffini dopo)
+### Common pitfalls
 
-**3) Capire i nomi reali dei file** — click **Scarica tutto**. Lo script scansiona `/ferrari/` e:
-   - se la regex matcha **almeno un file**: parte e scarica
-   - se matcha **0 file**: ti stampa nel log **10 esempi di filename disponibili** della marca, così vedi com'è strutturato il naming. Questo è il momento di raffinare la regex copiando il pattern dei nomi veri.
-
-**4) Raffinare la regex** — guarda gli esempi nel log e adatta. Es. se vedi:
-   ```
-   · Ferrari-F40-1987-INT.pdf
-   · Ferrari-F40-1992-IT.pdf
-   · Ferrari-F40-Competizione-1989-INT.pdf
-   ```
-   La regex `F40` è già ok. Se invece vedessi `Ferrari-F40-LM-...` e tu volessi solo gli stradali (no LM), useresti `F40(?!-LM)`.
-
-### Cheat sheet regex
-
-| Pattern | Cosa fa | Esempio |
-|---|---|---|
-| `Cayenne` | matcha qualunque file con "cayenne" dentro | tutti i Cayenne |
-| `^Lotus-` | matcha file che **iniziano** con "Lotus-" | solo brochure Lotus, esclude eventuali "lotus-position-yoga.pdf" 😅 |
-| `911-GT3` | matcha "911-GT3" e quindi anche "911-GT3-RS" | tutti i GT3 e GT3 RS |
-| `Mercedes-G(-\|63\|65)` | matcha "Mercedes-G-", "Mercedes-G63", "Mercedes-G65" ma **non** GL/GLA/GLC | solo G-Class |
-| `F40\|F50` | matcha F40 oppure F50 | due modelli in una query |
-| `F40(?!-LM)` | matcha "F40" non seguito da "-LM" | esclude le versioni LM |
-| `Mustang.*Shelby` | matcha qualsiasi cosa con "Mustang" seguito (più avanti) da "Shelby" | tutte le Shelby Mustang |
-| `M3-(E30\|E36\|E46\|E92)` | matcha M3 di una specifica generazione | M3 classici |
-| `[Ee]volution` | case-insensitive in più posizioni (anche se la `i` flag c'è già di default) | poco utile in pratica |
-| `\\b911\\b` | matcha "911" come parola intera | solo 911, non 9911 |
-
-> 💡 La regex è applicata **solo al nome del file**, non all'URL completo, e con il flag `i` (case-insensitive) attivo. Quindi `cayenne` e `Cayenne` sono equivalenti.
-
-### Esempi pronti da copiare
-
-| Modello | Etichetta | Brand path | Regex |
-|---|---|---|---|
-| Ferrari F40 | `Ferrari F40` | `ferrari` | `F40` |
-| Ferrari Enzo | `Ferrari Enzo` | `ferrari` | `Enzo` |
-| Ferrari LaFerrari | `LaFerrari` | `ferrari` | `LaFerrari` |
-| Lamborghini Countach | `Countach` | `lamborghini` | `Countach` |
-| Lamborghini Diablo | `Diablo` | `lamborghini` | `Diablo` |
-| BMW M3 (tutte le generazioni) | `BMW M3` | `bmw` | `M3-(E30\|E36\|E46\|E90\|E92\|F80\|G80)` |
-| BMW M5 | `BMW M5` | `bmw` | `^BMW-M5` |
-| Audi RS6 | `Audi RS6` | `audi` | `RS6\|RS-6` |
-| Audi R8 | `Audi R8` | `audi` | `^Audi-R8` |
-| Porsche 911 Turbo | `911 Turbo` | `porsche` | `911-Turbo` |
-| Porsche 918 Spyder | `918 Spyder` | `porsche` | `918` |
-| McLaren P1 | `McLaren P1` | `mclaren` | `P1` |
-| Toyota Supra | `Supra` | `toyota` | `Supra` |
-| Nissan GT-R | `Nissan GT-R` | `nissan` | `GT-R\|GTR` |
-| Honda NSX | `NSX` | `honda` | `NSX` |
-| Mazda RX-7 | `RX-7` | `mazda` | `RX-7` |
-| Bugatti Veyron | `Veyron` | `bugatti` | `Veyron` |
-| Bugatti Chiron | `Chiron` | `bugatti` | `Chiron` |
-
-### Trabocchetti comuni
-
-- **Sub-brand**: Abarth è dentro `/fiat/`, Maybach dentro `/mercedes/`, Mini dentro `/bmw/`. Sempre verificare.
-- **Naming "spagnolo"**: alcuni file Mercedes hanno il nome in spagnolo (`Mercedes-Clase-S-...` invece di `Mercedes-S-Class-...`). Se la regex non matcha, controlla gli esempi che lo script ti stampa nel log.
-- **Generazioni**: il filename non contiene sempre la generazione (es. `Mitsubishi-Lancer-Evolution-2011-UK.pdf` non dice "Evo X"). Se vuoi una sola generazione, filtra per **anno** nel nome: `Lancer-Evolution-(200[789]|201[0-6])` per gli anni 2007-2016 (Evo X).
-- **Modelli con nome cortissimo**: cercare `S` da solo prende mezzo catalogo. Usa `S-Class`, `S-?600`, `^Mercedes-S-`, ecc.
-- **Modelli con nome che è anche una parola comune**: es. cercare `Ka` (Ford Ka) prenderebbe anche "Kapasitas". Usa `^Ford-Ka` per ancorare.
+- **Sub-brands** sit under the parent brand: Abarth is under `/fiat/`, Maybach and AMG under `/mercedes/`, Mini under `/bmw/`.
+- **Spanish naming:** some Mercedes files use Spanish names (`Mercedes-Clase-S-…`). Check the examples in the log.
+- **Generations:** the file name does not always say the generation. Filter by year if you need one, e.g. `Lancer-Evolution-(200[789]|201[0-6])`.
+- **Very short names** such as `S` match half the catalogue. Anchor them: `^Mercedes-S-`.
 
 ---
 
-## Come funziona davvero
+## How it works
 
-`autocatalogarchive.com` è **WordPress + WPBakery Visual Composer**. Tutti i PDF sono asset statici dentro `/wp-content/uploads/YYYY/MM/<Brand>-<Model>-<Year>-<Region>.pdf`. Le pagine brand (`/porsche/`, `/lotus/`, ecc.) sono **pagine statiche** WPBakery, NON archivi WordPress canonici.
+The site runs **WordPress with WPBakery**. Brochures are static PDFs under `/wp-content/uploads/`. On the brand pages they are not `<a href>` links but `<div onclick="location.href='…pdf'">` elements, so the script reads the `onclick` attributes and extracts the `.pdf` URLs with a regex.
 
-**Trick chiave**: ogni brochure sulle brand page non è un `<a href>`, è un `<div class="iconbox">` con un handler inline:
-
-```html
-<div onclick="location.href='https://autocatalogarchive.com/wp-content/uploads/2017/01/Lotus-2-Eleven-GT4-SS-2008.pdf';">
-  <i class="sl-cloud-download"></i>
-  <p>2008 — 2-Eleven GT4 SS (INT)</p>
-</div>
-```
-
-Quindi cercare `a[href$=".pdf"]` non trova nulla. Bisogna parsare gli attributi `onclick` di tutti i `[onclick]` ed estrarre la stringa `*.pdf` con una regex.
-
-Lo userscript:
-
-1. **Stessa origine** — gira su `autocatalogarchive.com`, quindi `fetch()` non ha problemi CORS e i cookie di sessione (incluso il token Cloudflare "umano") sono inviati automaticamente.
-2. **Estrazione PDF** — fa fetch di `/<brand>/`, parsa l'HTML con `DOMParser`, scorre tutti gli `[onclick]` (e in fallback `[data-href]/[data-url]/[data-link]`) e tira fuori l'URL `*.pdf` con la regex `/['"]([^'"]*\.pdf[^'"]*)['"]/`. Mantiene anche un fallback su `a[href$=".pdf"]` per pagine future con template diversi.
-3. **Paginazione** — al momento le brand page del tema **unicon** mettono tutto in una pagina sola (es. Lotus = 145 brochure su `/lotus/`), ma lo script segue comunque `a.next.page-numbers` / `a[rel=next]` se trovati, per essere a prova di futuro.
-4. **Filtro** — applica la regex configurata al **nome del file**, non all'URL completo (così scrivere `^Lotus-` o `911-GT3` è intuitivo).
-5. **Download** — strategia a due livelli:
-   - **Primario**: `GM_download` (richiede `@connect autocatalogarchive.com` nello header e idealmente l'opzione "Downloads BETA → Browser API" attiva in Tampermonkey). Supporta routing in sottocartelle.
-   - **Fallback automatico**: se `GM_download` ritorna `xhr_failed` o non disponibile, lo script passa a `fetch()` → `Blob` → click su un `<a download>` invisibile. Funziona sempre perché eredita la sessione del browser. Limite: nessuna sottocartella, ma il filename viene prefissato con `<RootFolder>__<Etichetta>__` per raggruppare a colpo d'occhio.
-6. **Dedup** — l'URL di ogni PDF scaricato viene salvato con `GM_setValue`, così run successivi non riscaricano nulla. Bottone **forget** per azzerare la memoria.
-7. **Politeness** — delay configurabile tra ogni download (default 700 ms) per non martellare il server.
-
-### Diagramma logico
-
-```
-              ┌─────────────────────┐
-              │  pannello UI        │
-              │  (queries + start)  │
-              └──────────┬──────────┘
-                         │
-                         ▼
-        ┌───────────────────────────────┐
-   ┌────│  for each query:              │
-   │    │    fetch /<brand>/            │
-   │    │    ↳ follow pagination        │
-   │    │    ↳ collect PDF <a> hrefs    │
-   │    │    ↳ follow post pages        │
-   │    │    ↳ filter by regex          │
-   │    └───────────────┬───────────────┘
-   │                    │
-   │                    ▼
-   │        ┌───────────────────────┐
-   │        │  download queue       │
-   │        │  (deduped, persisted) │
-   │        └───────────┬───────────┘
-   │                    │
-   │                    ▼
-   │   ┌──────────────────────────────────┐
-   │   │  GM_download(url, name=          │
-   │   │   AutoCatalogArchive/Label/file) │
-   │   │  ── fallback ──> blob anchor     │
-   │   └──────────────────────────────────┘
-   │                    │
-   └────────────────────┘  delay 700ms tra uno e l'altro
-```
+1. **Same origin.** The script runs on `autocatalogarchive.com`, so `fetch()` has no CORS problem and the session cookies (including the Cloudflare token) are sent automatically.
+2. **Extraction.** It fetches `/<brand>/`, parses the HTML with `DOMParser`, and collects the PDF URLs from `onclick` attributes (with fallbacks).
+3. **Pagination.** It follows `next` links if present, for future-proofing.
+4. **Filter.** The regex is applied to the file name.
+5. **Download.** Primary: `GM_download`, with sub-folder routing. Fallback: `fetch()` → `Blob` → an invisible `<a download>`, which always works because it inherits the browser session.
+6. **Dedup.** Every downloaded URL is stored with `GM_setValue`, so later runs skip it. The **forget** button clears that memory.
+7. **Politeness.** A configurable delay (700 ms by default) between downloads.
 
 ---
 
-## Perché un userscript e non uno scraper Python/Node?
+## Why a userscript and not a Python/Node scraper?
 
-Provato. Non funziona. Sintesi del rabbit hole:
-
-| Approccio | Risultato |
-|---|---|
-| `curl` / `wget` | 403 — Cloudflare managed challenge |
-| `python-requests` | 403 |
-| `curl_cffi` con `impersonate=chrome120` (TLS+JA3 spoofing) | 403 |
-| Playwright headless Chromium | bloccato a "Just a moment…" all'infinito |
-| Playwright headed con stealth plugin + Chrome reale | idem, anche con click manuale dell'utente |
-| WebFetch / AI fetch generico | 403 |
-
-L'unica cosa che passa Cloudflare è **il tuo Chrome vero**, che ha già il token di sessione legittimo. Da lì in poi tutto è facile: stessa origine, niente CORS, accesso pieno ai cookie e ai PDF.
-
-Se ti viene voglia di scrivere un fork CLI con browser automation: ricordati che CF qui è in modalità abbastanza aggressiva, devi quasi sicuramente usare `userDataDir` con un profilo Chrome dell'utente che ha già passato la challenge una volta a mano. E mantenere i cookie freschi.
+Tried. It does not work. The Cloudflare managed challenge blocks `curl`, `requests`, `curl_cffi` with browser TLS impersonation, and headless or stealth Playwright. The only thing that gets through is a real browser that already holds a legitimate session token. From there, everything is easy.
 
 ---
 
 ## Disclaimer
 
-Lo script è pensato per **uso personale e di ricerca** (collezionisti, archivi privati, educazione). Quando lo usi tieni a mente:
+This script is meant for **personal and research use** (collectors, private archives, education). Keep in mind:
 
-- rispetta il sito: il delay di default (700 ms) è già abbastanza gentile, non abbassarlo
-- non usarlo per ridistribuire commercialmente i PDF — sono ufficiali dei costruttori, non sono pubblico dominio
-- se autocatalogarchive.com ti chiede di smettere, smetti
+- respect the site: the default 700 ms delay is already gentle, do not lower it;
+- do not redistribute the PDFs commercially: they are official manufacturer documents, not public domain;
+- if autocatalogarchive.com asks you to stop, stop.
 
-Lo userscript scarica solo materiale che è già pubblicamente accessibile dal sito a chiunque acceda con un browser.
-
----
-
-## Roadmap / idee future
-
-- [ ] esportare la lista PDF trovata come `.csv` / `.json` senza scaricare
-- [ ] preview thumbnail accanto al log
-- [ ] modalità "dry run" che mostra solo cosa scaricherebbe
-- [ ] supporto a query basate su **categorie/tag** WordPress oltre che su brand
-- [ ] modalità "differenziale" che scarica solo i PDF aggiunti dall'ultimo run
-- [ ] setting per saltare i PDF sopra un certo peso
-
-PR aperte per chiunque voglia contribuire — vedi sotto.
+The script only downloads material that is already publicly reachable on the site by anyone using a browser.
 
 ---
 
-## Contributi e issue
+## Contributing
 
-Il progetto è **open source** (GPL-3.0) ma il branch `main` di questo repo è **gatekept**: le Pull Request vengono accettate **solo se migliorano davvero il progetto**. L'autore (`@0xDonnie`) ha l'ultima parola sul cosa è "miglioramento".
+The project is open source under **GPL-3.0**, but the `main` branch is deliberately curated: pull requests are accepted **only when they clearly improve the project**, and the author has the final word on what counts as an improvement.
 
-**Cosa viene tipicamente accettato:**
-- ✅ bug fix ben documentati
-- ✅ supporto a brand/template nuovi del sito quando cambia
-- ✅ feature richieste in una issue e discusse prima
-- ✅ semplificazioni di codice senza perdita di funzionalità
-- ✅ traduzioni del README, screenshot, fix di typo
+**Usually accepted:** well-documented bug fixes, support for new brand templates when the site changes, features discussed in an issue first, simplifications that keep all functionality, README translations and typo fixes.
 
-**Cosa NON viene accettato:**
-- ❌ "refactor" che riscrivono mezzo file senza ragione tecnica
-- ❌ aggiunta di dipendenze non necessarie
-- ❌ feature ipotetiche non richieste da nessuno
-- ❌ cambi puramente stilistici (formattazione, naming, ecc.)
-- ❌ qualsiasi cosa che renda lo userscript meno affidabile/più lento
+**Usually rejected:** refactors that rewrite large parts without a technical reason, unnecessary dependencies, speculative features nobody asked for, purely cosmetic changes.
 
-**Procedura consigliata:**
-1. Apri prima una **issue** descrivendo il problema o l'idea: https://github.com/0xDonnie/autocatalogarchive-scraper/issues
-2. Aspetta un commento dell'autore — molto spesso ti dice subito se l'idea verrà accettata
-3. Solo allora fai fork → modifica → bumpa la `@version` → apri PR linkata alla issue
-
-Se il tuo PR viene rifiutato puoi sempre tenere il fork e usarlo per te (è GPL, sei libero di farlo): la cosa importante è che **anche il tuo fork resti GPL** e con sorgente pubblico, così altri possano vederlo e migliorarlo a loro volta.
+**Suggested process:** open an **issue** first, wait for the author's reply, then fork, change, bump `@version`, and open a PR linked to the issue. If a PR is declined you are free to keep your fork, as long as it stays GPL-3.0 with public source.
 
 ---
 
-## Licenza
+## License
 
-**[GNU General Public License v3.0 or later](LICENSE)** — open source copyleft.
-
-In sintesi (questo è un riassunto, fa fede solo il testo in [LICENSE](LICENSE)):
-- ✅ puoi **usare** lo userscript liberamente, anche commercialmente
-- ✅ puoi **studiare** il codice
-- ✅ puoi **modificarlo** e **ridistribuirlo**
-- ✅ puoi **forkare** il repo
-- ⚠️ **MA**: ogni copia/modifica che ridistribuisci deve **restare GPL-3.0** e con **sorgente pubblico**. Non puoi prendere questo codice, modificarlo e venderlo come prodotto chiuso. Le tue modifiche devono essere disponibili agli stessi termini.
-- ⚠️ Devi mantenere le note di copyright e di licenza nei file che ridistribuisci.
-- ⚠️ Non c'è garanzia di nessun tipo.
-
-Questa scelta è deliberata: garantisce che qualsiasi miglioramento al progetto resti accessibile a tutta la community e che nessuno possa "chiudere" le idee del progetto in un prodotto proprietario.
+**[GNU General Public License v3.0 or later](LICENSE)**. In short: you may use, study, modify, redistribute and fork the script, including commercially. Any copy or modification you distribute must stay GPL-3.0 with public source, must keep the copyright and license notices, and comes with no warranty. The full text in [LICENSE](LICENSE) is authoritative.
